@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallet App</title>
+<style>
+body{margin:0;background:#f2f2f7;font-family:-apple-system,BlinkMacSystemFont,Arial;padding:20px}
+.phone{max-width:390px;margin:auto}
+.card{background:white;border-radius:25px;padding:22px;margin-bottom:15px;box-shadow:0 5px 20px #ddd}
+.dark{background:#111;color:white}
+h1{font-size:38px;margin:8px 0}
+button{border:0;border-radius:15px;padding:14px;margin:5px;background:#e5e5ea;font-size:16px}
+.green{background:#34c759;color:white}
+.item{padding:12px 0;border-bottom:1px solid #eee}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="card">
+<h2>Wallet</h2>
+<p>Account overview</p>
+<div class="card dark">
+<p>Balance</p>
+<h1 id="bal">$1,000.00</h1>
+</div>
+<button class="green" onclick="add()">Add Money</button>
+<button onclick="send()">Send Money</button>
+</div>
+
+<div class="card">
+<h3>Activity</h3>
+<div id="list">
+<div class="item">Account opened +$1,000.00</div>
+</div>
+</div>
+</div>
+
+<script>
+let balance=1000;
+function add(){
+balance+=100;
+document.getElementById('bal').innerText='$'+balance.toFixed(2);
+document.getElementById('list').innerHTML+='<div class="item">Money added +$100.00</div>';
+}
+function send(){
+if(balance>=50){
+balance-=50;
+document.getElementById('bal').innerText='$'+balance.toFixed(2);
+document.getElementById('list').innerHTML+='<div class="item">Money sent -$50.00</div>';
+}
+}
+</script>
+</body>
+</html>
